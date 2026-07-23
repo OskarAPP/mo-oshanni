@@ -1,0 +1,62 @@
+@import "tailwindcss";
+
+:root {
+  /* Soft pastel system tuned for a "cute boutique" visual language. */
+  --bg: #fffaf6;
+  --surface: #ffffff;
+  --surface-alt: #fff6f2;
+  --text: #4b4453;
+  --muted: #857d8e;
+  --peach: #ffdccc;
+  --mint: #dff4ed;
+  --lavender: #ece6ff;
+  --blush: #ffe7ef;
+  --rose-gold: #d9a8a0;
+}
+
+@theme inline {
+  --color-background: var(--bg);
+  --color-foreground: var(--text);
+  --font-heading: var(--font-nunito);
+  --font-sans: var(--font-inter);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  min-height: 100%;
+}
+
+html {
+  color-scheme: light;
+}
+
+body {
+  background: radial-gradient(circle at 20% 0%, #fff4ef 0%, var(--bg) 50%);
+  color: var(--text);
+  font-family: var(--font-inter), sans-serif;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-nunito), sans-serif;
+}
+
+.soft-shadow {
+  box-shadow: 0 10px 24px rgba(217, 168, 160, 0.16);
+}
+
+.soft-card {
+  background: var(--surface);
+  border-radius: 1.5rem;
+  box-shadow: 0 10px 24px rgba(217, 168, 160, 0.12);
+}
+
+.soft-pill {
+  border-radius: 999px;
+}
