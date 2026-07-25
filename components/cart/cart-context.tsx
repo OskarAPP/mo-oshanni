@@ -1,7 +1,9 @@
 "use client";
 
-import { createContext, useContext, useMemo, useState } from "react";
+import { createContext, useContext, useEffect, useMemo, useRef, useState } from "react";
 import type { Product } from "@/lib/catalog-data";
+
+const STORAGE_KEY = "lazitos-cart";
 
 type CartItem = {
   id: string;
@@ -29,6 +31,37 @@ const CartContext = createContext<CartContextValue | null>(null);
 export function CartProvider({ children }: { children: React.ReactNode }) {
   const [items, setItems] = useState<CartItem[]>([]);
   const [isCartOpen, setIsCartOpen] = useState(false);
+
+  // ── Hydration guard ──────────────────────────────────────────────────
+  // Prevents the sync effect from overwriting localStorage with the
+  // empty initial state before we've had a chance to read from it.
+  const isHydrated = useRef(false);
+
+  // Read from localStorage once, after mount (client-only).
+  useEffect(() => {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) {
+        const parsed: CartItem[] = JSON.parse(raw);
+        if (Array.isArray(parsed) && parsed.length > 0) {
+          setItems(parsed);
+        }
+      }
+    } catch {
+      // Corrupted or unavailable storage – start fresh.
+    }
+    isHydrated.current = true;
+  }, []);
+
+  // Persist to localStorage on every change *after* hydration.
+  useEffect(() => {
+    if (!isHydrated.current) return;
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
+    } catch {
+      // Storage full or unavailable – fail silently.
+    }
+  }, [items]);
 
   const addToCart = (product: Product, selectedColor?: string, selectedSize?: Product["size"]) => {
     const color = selectedColor ?? product.colors[0] ?? "Único";
@@ -96,4 +129,5 @@ export function useCart() {
   }
   return context;
 }
+
 
