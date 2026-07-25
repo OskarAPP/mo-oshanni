@@ -1,21 +1,27 @@
 @import "tailwindcss";
 
 :root {
-  /* Soft pastel system tuned for a "cute boutique" visual language. */
-  --bg: #fffaf6;
-  --surface: #ffffff;
-  --surface-alt: #fff6f2;
-  --text: #4b4453;
-  --muted: #857d8e;
-  --peach: #ffdccc;
-  --mint: #dff4ed;
-  --lavender: #ece6ff;
-  --blush: #ffe7ef;
-  --rose-gold: #d9a8a0;
+  /* ── Pink & Lilac Harmony Palette ── */
+  --bg-start: #f5f0ff;       /* lila casi-blanco */
+  --bg-end: #fff0f5;          /* rosa polvo suave */
+  --surface: rgba(255, 255, 255, 0.7);
+  --surface-solid: #ffffff;
+  --text: #3b2e4a;
+  --text-secondary: #6b5b7b;
+  --muted: #9689a4;
+  --lilac: #c4b5fd;
+  --lilac-deep: #a78bfa;
+  --bubblegum: #f472b6;
+  --bubblegum-deep: #ec4899;
+  --blush-soft: #fce7f3;
+  --lavender-mist: #ede9fe;
+  --glass-bg: rgba(255, 255, 255, 0.7);
+  --glass-bg-heavy: rgba(255, 255, 255, 0.85);
+  --glass-border: rgba(255, 255, 255, 0.35);
 }
 
 @theme inline {
-  --color-background: var(--bg);
+  --color-background: var(--bg-start);
   --color-foreground: var(--text);
   --font-heading: var(--font-nunito);
   --font-sans: var(--font-inter);
@@ -32,12 +38,27 @@ body {
 
 html {
   color-scheme: light;
+  /* Hide scrollbar globally for app-like feel */
+  scrollbar-width: none;
+}
+
+html::-webkit-scrollbar {
+  display: none;
 }
 
 body {
-  background: radial-gradient(circle at 20% 0%, #fff4ef 0%, var(--bg) 50%);
+  /* Mesh gradient: lila + rosa + white blobs */
+  background:
+    radial-gradient(ellipse 80% 60% at 10% 0%, #ede9fe 0%, transparent 50%),
+    radial-gradient(ellipse 70% 50% at 90% 10%, #fce7f3 0%, transparent 50%),
+    radial-gradient(ellipse 60% 50% at 50% 100%, #f3e8ff 0%, transparent 50%),
+    linear-gradient(135deg, var(--bg-start) 0%, var(--bg-end) 100%);
   color: var(--text);
   font-family: var(--font-inter), sans-serif;
+  /* Safe areas for notched devices */
+  padding-top: env(safe-area-inset-top);
+  padding-left: env(safe-area-inset-left);
+  padding-right: env(safe-area-inset-right);
 }
 
 h1,
@@ -45,18 +66,53 @@ h2,
 h3,
 h4 {
   font-family: var(--font-nunito), sans-serif;
+  font-weight: 800;
+  letter-spacing: -0.01em;
 }
 
-.soft-shadow {
-  box-shadow: 0 10px 24px rgba(217, 168, 160, 0.16);
-}
-
-.soft-card {
-  background: var(--surface);
+/* ── Glassmorphism System ── */
+.glass {
+  background: var(--glass-bg);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--glass-border);
   border-radius: 1.5rem;
-  box-shadow: 0 10px 24px rgba(217, 168, 160, 0.12);
 }
 
+.glass-heavy {
+  background: var(--glass-bg-heavy);
+  backdrop-filter: blur(32px);
+  -webkit-backdrop-filter: blur(32px);
+  border: 1px solid var(--glass-border);
+  border-radius: 1.5rem;
+}
+
+.glass-card {
+  background: var(--glass-bg);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--glass-border);
+  border-radius: 1.5rem;
+  box-shadow: 0 8px 32px rgba(167, 139, 250, 0.08);
+}
+
+/* ── Legacy compat (still used in some components) ── */
 .soft-pill {
   border-radius: 999px;
+}
+
+/* ── Scrollbar Hide ── */
+.scrollbar-hide {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
+/* ── Horizontal scroll mask (fade last item to invite swipe) ── */
+.scroll-fade-right {
+  mask-image: linear-gradient(to right, black 78%, transparent 98%);
+  -webkit-mask-image: linear-gradient(to right, black 78%, transparent 98%);
 }

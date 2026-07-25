@@ -2,131 +2,118 @@
 
 import { AnimatePresence, motion } from "framer-motion";
 import {
-  Bars3Icon,
   MagnifyingGlassIcon,
   ShoppingBagIcon,
-  XMarkIcon,
+  UserCircleIcon,
 } from "@heroicons/react/24/outline";
 import Link from "next/link";
-import { navLinks, subCategories } from "@/lib/catalog-data";
+import { navLinks } from "@/lib/catalog-data";
 import { useCart } from "@/components/cart/cart-context";
-import { useState } from "react";
 
 export function SiteHeader() {
   const { itemCount, toggleCart } = useCart();
-  const [openMenu, setOpenMenu] = useState(false);
 
   return (
-    <>
-      <header className="sticky top-0 z-30 border-b border-white/70 bg-[#fffaf6]/90 px-4 py-3 backdrop-blur md:px-8">
-        <div className="mx-auto flex max-w-6xl items-center justify-between">
-          <button
-            aria-label="Abrir menú"
-            onClick={() => setOpenMenu(true)}
-            className="soft-pill soft-shadow bg-white p-2.5 md:hidden"
-          >
-            <Bars3Icon className="h-5 w-5 text-[#6f6675]" />
-          </button>
-
-          <div className="flex flex-1 items-center justify-center md:justify-start">
-            <Link href="/" className="font-heading text-lg font-extrabold text-[#5b5161] md:text-2xl">
-              Lazitos Boutique
-            </Link>
+    <header
+      className="sticky top-0 z-30 px-4 py-3 md:px-8"
+      style={{
+        background: "rgba(255, 255, 255, 0.65)",
+        backdropFilter: "blur(24px)",
+        WebkitBackdropFilter: "blur(24px)",
+        borderBottom: "1px solid rgba(255, 255, 255, 0.35)",
+      }}
+    >
+      <div className="mx-auto flex max-w-6xl items-center justify-between">
+        {/* Mobile: Greeting + Avatar */}
+        <div className="flex items-center gap-3 md:hidden">
+          <div className="flex h-9 w-9 items-center justify-center rounded-full bg-gradient-to-br from-[#c4b5fd] to-[#f472b6]">
+            <UserCircleIcon className="h-5 w-5 text-white" />
           </div>
-
-          <nav className="hidden gap-5 text-sm font-semibold text-[#6f6675] md:flex">
-            {navLinks.map((link) => (
-              <Link key={link.label} href={link.href} className="transition hover:text-[#d9a8a0]">
-                {link.label}
-              </Link>
-            ))}
-          </nav>
-
-          <div className="ml-3 flex items-center gap-2 md:ml-6">
-            <button aria-label="Buscar" className="soft-pill soft-shadow bg-white p-2.5">
-              <MagnifyingGlassIcon className="h-5 w-5 text-[#6f6675]" />
-            </button>
-            <button
-              aria-label="Carrito"
-              onClick={toggleCart}
-              className="soft-pill soft-shadow relative bg-white p-2.5"
-            >
-              <ShoppingBagIcon className="h-5 w-5 text-[#6f6675]" />
-              {itemCount > 0 && (
-                <span className="absolute -right-1 -top-1 flex h-5 w-5 items-center justify-center rounded-full bg-[#ffdccc] text-xs font-bold text-[#6f6675]">
-                  {itemCount}
-                </span>
-              )}
-            </button>
+          <div>
+            <p className="text-xs text-[#9689a4]">¡Bienvenida! ✨</p>
+            <p className="font-heading text-sm font-bold text-[#3b2e4a]">
+              Lazitos Boutique
+            </p>
           </div>
         </div>
-      </header>
 
-      <AnimatePresence>
-        {openMenu && (
-          <>
-            <motion.button
-              aria-label="Cerrar menú"
-              className="fixed inset-0 z-40 bg-[#4b4453]/35"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              onClick={() => setOpenMenu(false)}
-            />
-            <motion.aside
-              className="fixed left-0 top-0 z-50 flex h-full w-[84%] max-w-[320px] flex-col rounded-r-3xl bg-white p-6 soft-shadow"
-              initial={{ x: -320 }}
-              animate={{ x: 0 }}
-              exit={{ x: -320 }}
-              transition={{ duration: 0.34, ease: "easeOut" }}
+        {/* Desktop: Brand */}
+        <div className="hidden md:flex md:items-center">
+          <Link
+            href="/"
+            className="font-heading text-2xl font-extrabold tracking-tight text-[#3b2e4a]"
+          >
+            Lazitos Boutique
+          </Link>
+        </div>
+
+        {/* Desktop: Navigation */}
+        <nav className="hidden gap-5 text-sm font-semibold text-[#6b5b7b] md:flex">
+          {navLinks.map((link) => (
+            <Link
+              key={link.label}
+              href={link.href}
+              className="transition hover:text-[#ec4899]"
             >
-              <div className="mb-8 flex items-center justify-between">
-                <span className="font-heading text-lg font-extrabold text-[#5b5161]">Menú</span>
-                <button
-                  aria-label="Cerrar menú"
-                  onClick={() => setOpenMenu(false)}
-                  className="soft-pill bg-[#fff6f2] p-2"
+              {link.label}
+            </Link>
+          ))}
+        </nav>
+
+        {/* Right actions */}
+        <div className="flex items-center gap-2">
+          {/* Search pill — mobile */}
+          <button
+            aria-label="Buscar"
+            className="flex h-9 items-center gap-2 rounded-full px-3 text-[#9689a4] md:hidden"
+            style={{
+              background: "rgba(255, 255, 255, 0.6)",
+              border: "1px solid rgba(255, 255, 255, 0.4)",
+            }}
+          >
+            <MagnifyingGlassIcon className="h-4 w-4" />
+            <span className="text-xs">Buscar...</span>
+          </button>
+
+          {/* Search pill — desktop */}
+          <button
+            aria-label="Buscar"
+            className="hidden h-9 items-center gap-2 rounded-full px-4 text-[#9689a4] transition hover:text-[#6b5b7b] md:flex"
+            style={{
+              background: "rgba(255, 255, 255, 0.6)",
+              border: "1px solid rgba(255, 255, 255, 0.4)",
+            }}
+          >
+            <MagnifyingGlassIcon className="h-4 w-4" />
+            <span className="text-sm">Buscar</span>
+          </button>
+
+          {/* Cart — desktop only (mobile uses bottom nav) */}
+          <button
+            aria-label="Carrito"
+            onClick={toggleCart}
+            className="relative hidden h-9 w-9 items-center justify-center rounded-full md:flex"
+            style={{
+              background: "rgba(255, 255, 255, 0.6)",
+              border: "1px solid rgba(255, 255, 255, 0.4)",
+            }}
+          >
+            <ShoppingBagIcon className="h-5 w-5 text-[#6b5b7b]" />
+            <AnimatePresence>
+              {itemCount > 0 && (
+                <motion.span
+                  initial={{ scale: 0 }}
+                  animate={{ scale: 1 }}
+                  exit={{ scale: 0 }}
+                  className="absolute -right-1 -top-1 flex h-5 w-5 items-center justify-center rounded-full bg-[#ec4899] text-[10px] font-bold text-white"
                 >
-                  <XMarkIcon className="h-5 w-5 text-[#6f6675]" />
-                </button>
-              </div>
-
-              <div className="space-y-3">
-                {navLinks.map((link) => (
-                  <Link
-                    key={link.label}
-                    href={link.href}
-                    className="block rounded-2xl px-3 py-2 text-[#5b5161] transition hover:bg-[#fff6f2]"
-                    onClick={() => setOpenMenu(false)}
-                  >
-                    {link.label}
-                  </Link>
-                ))}
-              </div>
-
-              <div className="mt-7 rounded-2xl bg-[#f8f2ff] p-4">
-                <p className="mb-2 text-xs font-bold uppercase tracking-wide text-[#857d8e]">
-                  Subcategorías
-                </p>
-                <ul className="space-y-2">
-                  {subCategories.map((item) => (
-                    <li key={item}>
-                      <Link
-                        href={`/shop?category=${item}`}
-                        className="text-sm text-[#6f6675] hover:text-[#d9a8a0]"
-                        onClick={() => setOpenMenu(false)}
-                      >
-                        {item}
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </motion.aside>
-          </>
-        )}
-      </AnimatePresence>
-    </>
+                  {itemCount}
+                </motion.span>
+              )}
+            </AnimatePresence>
+          </button>
+        </div>
+      </div>
+    </header>
   );
 }
-

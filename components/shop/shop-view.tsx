@@ -1,6 +1,7 @@
 "use client";
 
 import { FunnelIcon } from "@heroicons/react/24/outline";
+import { motion } from "framer-motion";
 import { useMemo, useState } from "react";
 import { ProductCard } from "@/components/products/product-card";
 import { products } from "@/lib/catalog-data";
@@ -51,25 +52,33 @@ export function ShopView({
     <div>
       <div className="mb-6 flex items-center justify-between">
         <div>
-          <h1 className="font-heading text-3xl font-extrabold text-[#5b5161]">Catálogo completo</h1>
-          <p className="mt-1 text-sm text-[#857d8e]">
+          <h1 className="font-heading text-3xl font-extrabold text-[#3b2e4a]">Catálogo completo</h1>
+          <p className="mt-1 text-sm text-[#9689a4]">
             Diseños suaves para cada ocasión · {filtered.length} productos.
           </p>
         </div>
-        <button
+        <motion.button
+          whileTap={{ scale: 0.95 }}
           onClick={() => setShowFilters((value) => !value)}
-          className="soft-pill bg-white px-4 py-2 text-sm font-semibold text-[#6f6675] soft-shadow md:hidden"
+          className="rounded-full px-4 py-2 text-sm font-semibold text-[#6b5b7b] md:hidden"
+          style={{
+            background: "rgba(255, 255, 255, 0.7)",
+            backdropFilter: "blur(12px)",
+            WebkitBackdropFilter: "blur(12px)",
+            border: "1px solid rgba(255, 255, 255, 0.4)",
+            boxShadow: "0 4px 16px rgba(167, 139, 250, 0.1)",
+          }}
         >
           <span className="inline-flex items-center gap-2">
             <FunnelIcon className="h-4 w-4" />
             Filtros
           </span>
-        </button>
+        </motion.button>
       </div>
 
       <div className="grid gap-6 md:grid-cols-[280px_1fr]">
         <aside className={`${showFilters ? "block" : "hidden"} md:block`}>
-          <div className="soft-card space-y-3 p-4">
+          <div className="glass-card space-y-3 p-4">
             <Filter
               label="Tipo"
               value={type}
@@ -127,12 +136,13 @@ export function ShopView({
 
           {visibleCount < filtered.length && (
             <div className="mt-6 text-center">
-              <button
+              <motion.button
+                whileTap={{ scale: 0.95 }}
                 onClick={() => setVisibleCount((value) => value + PAGE_SIZE)}
-                className="soft-pill bg-[#dff4ed] px-5 py-2.5 font-semibold text-[#5b5161]"
+                className="rounded-full bg-[#c4b5fd] px-5 py-2.5 font-semibold text-white transition hover:bg-[#a78bfa]"
               >
                 Cargar más
-              </button>
+              </motion.button>
             </div>
           )}
         </section>
@@ -162,11 +172,11 @@ function Filter({
 }) {
   return (
     <label className="block">
-      <span className="mb-1 block text-xs font-bold uppercase tracking-wide text-[#857d8e]">{label}</span>
+      <span className="mb-1 block text-xs font-bold uppercase tracking-wide text-[#9689a4]">{label}</span>
       <select
         value={value}
         onChange={(event) => onChange(event.target.value)}
-        className="w-full rounded-2xl border-none bg-[#fff6f2] px-3 py-2 text-sm text-[#5b5161] outline-none ring-2 ring-transparent focus:ring-[#ffdccc]"
+        className="w-full rounded-2xl border-none bg-white/60 px-3 py-2 text-sm text-[#3b2e4a] outline-none ring-2 ring-transparent focus:ring-[#c4b5fd]"
       >
         {options.map((option) => (
           <option key={option} value={option}>

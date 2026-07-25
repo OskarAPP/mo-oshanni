@@ -13,20 +13,27 @@ export function SoftAccordion({
   return (
     <div className="space-y-2">
       {items.map((item, index) => (
-        <article key={item.title} className="rounded-2xl bg-white p-3 shadow-sm">
+        <article
+          key={item.title}
+          className="rounded-2xl bg-white/60 p-3 shadow-sm"
+          style={{
+            backdropFilter: "blur(8px)",
+            WebkitBackdropFilter: "blur(8px)",
+            border: "1px solid rgba(255,255,255,0.3)",
+          }}
+        >
           <button
             onClick={() => setOpen((current) => (current === index ? -1 : index))}
             className="flex w-full items-center justify-between text-left"
           >
-            <span className="font-semibold text-[#5b5161]">{item.title}</span>
+            <span className="font-semibold text-[#3b2e4a]">{item.title}</span>
             <ChevronDownIcon
-              className={`h-4 w-4 text-[#857d8e] transition ${open === index ? "rotate-180" : ""}`}
+              className={`h-4 w-4 text-[#9689a4] transition ${open === index ? "rotate-180" : ""}`}
             />
           </button>
-          {open === index && <p className="mt-2 text-sm text-[#6f6675]">{item.content}</p>}
+          {open === index && <p className="mt-2 text-sm text-[#6b5b7b]">{item.content}</p>}
         </article>
       ))}
     </div>
   );
 }
-

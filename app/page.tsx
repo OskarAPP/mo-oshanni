@@ -7,8 +7,8 @@ import { products } from "@/lib/catalog-data";
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#ffeef4" },
-    { media: "(prefers-color-scheme: dark)", color: "#ffeef4" },
+    { media: "(prefers-color-scheme: light)", color: "#f5f0ff" },
+    { media: "(prefers-color-scheme: dark)", color: "#f5f0ff" },
   ],
   colorScheme: "light",
 };

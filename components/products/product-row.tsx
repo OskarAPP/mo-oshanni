@@ -14,7 +14,7 @@ export function ProductRow({
   return (
     <section className="mb-8">
       <SectionTitle title={title} subtitle={subtitle} />
-      <div className="flex gap-4 overflow-x-auto pb-2">
+      <div className="scrollbar-hide scroll-fade-right flex gap-4 overflow-x-auto pb-2">
         {products.map((product) => (
           <div key={product.slug} className="w-52 shrink-0">
             <ProductCard product={product} />
@@ -24,4 +24,3 @@ export function ProductRow({
     </section>
   );
 }
-

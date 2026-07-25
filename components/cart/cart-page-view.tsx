@@ -1,5 +1,6 @@
 "use client";
 
+import { motion } from "framer-motion";
 import Image from "next/image";
 import Link from "next/link";
 import { MinusIcon, PlusIcon, TrashIcon } from "@heroicons/react/24/outline";
@@ -11,12 +12,16 @@ export function CartPageView() {
 
   if (items.length === 0) {
     return (
-      <section className="soft-card mx-auto max-w-2xl p-8 text-center">
-        <h1 className="font-heading text-3xl font-extrabold text-[#5b5161]">Tu carrito está vacío</h1>
-        <p className="mt-2 text-[#857d8e]">Explora el catálogo para encontrar tu siguiente lazito favorito.</p>
+      <section className="glass-card mx-auto max-w-2xl p-8 text-center">
+        <h1 className="font-heading text-3xl font-extrabold text-[#3b2e4a]">
+          Tu carrito está vacío
+        </h1>
+        <p className="mt-2 text-[#9689a4]">
+          Explora el catálogo para encontrar tu siguiente lazito favorito.
+        </p>
         <Link
           href="/shop"
-          className="mt-5 inline-block soft-pill bg-[#ffdccc] px-5 py-3 font-semibold text-[#5b5161]"
+          className="mt-5 inline-block rounded-full bg-[#ec4899] px-5 py-3 font-semibold text-white transition hover:bg-[#db2777]"
         >
           Ir a comprar
         </Link>
@@ -28,7 +33,7 @@ export function CartPageView() {
     <section className="grid gap-6 md:grid-cols-[1fr_320px]">
       <div className="space-y-4">
         {items.map((item) => (
-          <article key={item.id} className="soft-card flex gap-3 p-3">
+          <article key={item.id} className="glass-card flex gap-3 p-3">
             <div className="relative h-24 w-24 overflow-hidden rounded-2xl">
               <Image
                 src={item.product.images[0]}
@@ -39,45 +44,53 @@ export function CartPageView() {
               />
             </div>
             <div className="flex-1">
-              <p className="font-heading text-lg font-bold text-[#5b5161]">{item.product.name}</p>
-              <p className="text-sm text-[#857d8e]">
+              <p className="font-heading text-lg font-bold text-[#3b2e4a]">{item.product.name}</p>
+              <p className="text-sm text-[#9689a4]">
                 {item.selectedColor} · {item.selectedSize}
               </p>
-              <p className="mt-1 font-semibold text-[#6f6675]">{formatMXN(item.product.price)}</p>
+              <p className="mt-1 font-semibold text-[#6b5b7b]">
+                {formatMXN(item.product.price)}
+              </p>
               <div className="mt-3 flex items-center gap-2">
-                <button
+                <motion.button
+                  whileTap={{ scale: 0.9 }}
                   onClick={() => updateQuantity(item.id, item.quantity - 1)}
-                  className="soft-pill bg-[#fff6f2] p-1.5"
+                  className="rounded-full bg-[#ede9fe] p-1.5"
                 >
-                  <MinusIcon className="h-4 w-4 text-[#6f6675]" />
-                </button>
-                <span className="text-sm font-semibold">{item.quantity}</span>
-                <button
+                  <MinusIcon className="h-4 w-4 text-[#6b5b7b]" />
+                </motion.button>
+                <span className="text-sm font-semibold text-[#3b2e4a]">{item.quantity}</span>
+                <motion.button
+                  whileTap={{ scale: 0.9 }}
                   onClick={() => updateQuantity(item.id, item.quantity + 1)}
-                  className="soft-pill bg-[#fff6f2] p-1.5"
+                  className="rounded-full bg-[#ede9fe] p-1.5"
                 >
-                  <PlusIcon className="h-4 w-4 text-[#6f6675]" />
-                </button>
-                <button
+                  <PlusIcon className="h-4 w-4 text-[#6b5b7b]" />
+                </motion.button>
+                <motion.button
+                  whileTap={{ scale: 0.9 }}
                   onClick={() => removeFromCart(item.id)}
-                  className="ml-auto soft-pill bg-[#ffe7ef] p-1.5"
+                  className="ml-auto rounded-full bg-[#fce7f3] p-1.5"
                 >
-                  <TrashIcon className="h-4 w-4 text-[#9d6f73]" />
-                </button>
+                  <TrashIcon className="h-4 w-4 text-[#ec4899]" />
+                </motion.button>
               </div>
             </div>
           </article>
         ))}
       </div>
-      <aside className="soft-card h-fit p-5">
-        <h2 className="font-heading text-xl font-bold text-[#5b5161]">Resumen</h2>
+      <aside className="glass-card h-fit p-5">
+        <h2 className="font-heading text-xl font-bold text-[#3b2e4a]">Resumen</h2>
         <div className="mt-3 flex items-center justify-between">
-          <span className="text-[#857d8e]">Subtotal</span>
-          <span className="font-bold text-[#5b5161]">{formatMXN(subtotal)}</span>
+          <span className="text-[#9689a4]">Subtotal</span>
+          <span className="font-bold text-[#3b2e4a]">{formatMXN(subtotal)}</span>
         </div>
-        <button className="mt-5 w-full soft-pill bg-[#d9a8a0] px-4 py-3 font-semibold text-white">
+        <motion.button
+          whileTap={{ scale: 0.97 }}
+          className="mt-5 w-full rounded-full bg-[#ec4899] px-4 py-3 font-semibold text-white transition hover:bg-[#db2777]"
+        >
           Proceder al Pago
-        </button>
+        </motion.button>
       </aside>
     </section>
   );

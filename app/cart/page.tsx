@@ -3,8 +3,8 @@ import { CartPageView } from "@/components/cart/cart-page-view";
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#fff5ef" },
-    { media: "(prefers-color-scheme: dark)", color: "#fff5ef" },
+    { media: "(prefers-color-scheme: light)", color: "#f5f0ff" },
+    { media: "(prefers-color-scheme: dark)", color: "#f5f0ff" },
   ],
   colorScheme: "light",
 };

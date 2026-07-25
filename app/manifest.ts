@@ -7,8 +7,8 @@ export default function manifest(): MetadataRoute.Manifest {
     description: "Boutique mexicana de accesorios para el cabello de niñas.",
     start_url: "/",
     display: "standalone",
-    background_color: "#fffaf6",
-    theme_color: "#fffaf6",
+    background_color: "#f5f0ff",
+    theme_color: "#f5f0ff",
     lang: "es-MX",
     icons: [
       {
@@ -19,4 +19,3 @@ export default function manifest(): MetadataRoute.Manifest {
     ],
   };
 }
-

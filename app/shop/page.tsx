@@ -3,8 +3,8 @@ import { ShopView } from "@/components/shop/shop-view";
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#eaf9f3" },
-    { media: "(prefers-color-scheme: dark)", color: "#eaf9f3" },
+    { media: "(prefers-color-scheme: light)", color: "#f5f0ff" },
+    { media: "(prefers-color-scheme: dark)", color: "#f5f0ff" },
   ],
   colorScheme: "light",
 };
