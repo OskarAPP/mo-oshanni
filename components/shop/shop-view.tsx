@@ -4,14 +4,16 @@ import { FunnelIcon } from "@heroicons/react/24/outline";
 import { motion } from "framer-motion";
 import { useMemo, useState } from "react";
 import { ProductCard } from "@/components/products/product-card";
-import { products } from "@/lib/catalog-data";
+import type { Product } from "@/lib/catalog-data";
 
 const PAGE_SIZE = 6;
 
 export function ShopView({
+  products,
   initialCategory,
   initialCollection,
 }: {
+  products: Product[];
   initialCategory?: string;
   initialCollection?: string;
 }) {

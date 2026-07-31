@@ -1,5 +1,6 @@
 import type { Viewport } from "next";
 import { ShopView } from "@/components/shop/shop-view";
+import { getProductsFromDb } from "@/lib/catalog-db";
 
 export const viewport: Viewport = {
   themeColor: [
@@ -15,5 +16,12 @@ export default async function ShopPage({
   searchParams: Promise<{ category?: string; collection?: string }>;
 }) {
   const params = await searchParams;
-  return <ShopView initialCategory={params.category} initialCollection={params.collection} />;
+  const products = await getProductsFromDb();
+  return (
+    <ShopView
+      products={products}
+      initialCategory={params.category}
+      initialCollection={params.collection}
+    />
+  );
 }

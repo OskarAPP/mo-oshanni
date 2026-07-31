@@ -10,7 +10,13 @@ import { products } from "@/lib/catalog-data";
 import { formatMXN } from "@/lib/format";
 import { useCart } from "@/components/cart/cart-context";
 
-export function ProductDetailView({ product }: { product: Product }) {
+export function ProductDetailView({
+  product,
+  allProducts = [],
+}: {
+  product: Product;
+  allProducts?: Product[];
+}) {
   const { addToCart } = useCart();
   const [activeImage, setActiveImage] = useState(0);
   const [color, setColor] = useState(product.colors[0]);
@@ -18,10 +24,10 @@ export function ProductDetailView({ product }: { product: Product }) {
 
   const related = useMemo(
     () =>
-      products
+      (allProducts.length > 0 ? allProducts : products)
         .filter((item) => item.slug !== product.slug && item.category === product.category)
         .slice(0, 4),
-    [product.category, product.slug],
+    [allProducts, product.category, product.slug],
   );
 
   return (

@@ -1,7 +1,7 @@
 import type { Viewport } from "next";
 import { notFound } from "next/navigation";
 import { ProductDetailView } from "@/components/products/product-detail-view";
-import { getProductBySlug, products } from "@/lib/catalog-data";
+import { getProductsFromDb, getProductBySlugFromDb } from "@/lib/catalog-db";
 
 export const viewport: Viewport = {
   themeColor: [
@@ -11,7 +11,8 @@ export const viewport: Viewport = {
   colorScheme: "light",
 };
 
-export function generateStaticParams() {
+export async function generateStaticParams() {
+  const products = await getProductsFromDb();
   return products.map((product) => ({ slug: product.slug }));
 }
 
@@ -21,9 +22,11 @@ export default async function ProductPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const product = getProductBySlug(slug);
+  const product = await getProductBySlugFromDb(slug);
 
   if (!product) notFound();
 
-  return <ProductDetailView product={product} />;
+  const allProducts = await getProductsFromDb();
+
+  return <ProductDetailView product={product} allProducts={allProducts} />;
 }

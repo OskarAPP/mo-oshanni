@@ -1,7 +1,25 @@
 import { query } from "./db";
 import type { Product } from "./catalog-data";
 
+const LARAVEL_API_URL = process.env.LARAVEL_API_URL || "http://127.0.0.1:8000/api";
+
 export async function getProductsFromDb(): Promise<Product[]> {
+  // 1. Primary: Fetch from Laravel REST API
+  try {
+    const res = await fetch(`${LARAVEL_API_URL}/products`, {
+      cache: "no-store",
+    });
+    if (res.ok) {
+      const data: Product[] = await res.json();
+      if (Array.isArray(data) && data.length > 0) {
+        return data;
+      }
+    }
+  } catch {
+    // API server offline, proceed to Direct DB Fallback
+  }
+
+  // 2. Fallback: Direct MySQL Pool Query
   try {
     const products: any[] = await query(`
       SELECT 
@@ -25,13 +43,11 @@ export async function getProductsFromDb(): Promise<Product[]> {
 
     const productIds = products.map((p) => p.id);
 
-    // Fetch variants (colors and size)
     const variants: any[] = await query(
       `SELECT product_id, color, size FROM product_variants WHERE product_id IN (?) AND is_active = TRUE`,
       [productIds]
     );
 
-    // Fetch images
     const images: any[] = await query(
       `SELECT product_id, path FROM product_images WHERE product_id IN (?) ORDER BY sort_order ASC`,
       [productIds]
@@ -66,6 +82,22 @@ export async function getProductsFromDb(): Promise<Product[]> {
 }
 
 export async function getProductBySlugFromDb(slug: string): Promise<Product | undefined> {
+  // 1. Primary: Fetch from Laravel REST API
+  try {
+    const res = await fetch(`${LARAVEL_API_URL}/products/${slug}`, {
+      cache: "no-store",
+    });
+    if (res.ok) {
+      const data: Product = await res.json();
+      if (data && data.slug) {
+        return data;
+      }
+    }
+  } catch {
+    // API server offline, proceed to Direct DB Fallback
+  }
+
+  // 2. Fallback: Direct MySQL Pool Query
   try {
     const products: any[] = await query(
       `

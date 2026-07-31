@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import {
   MagnifyingGlassIcon,
@@ -10,7 +10,8 @@ import {
 } from "@heroicons/react/24/outline";
 import Link from "next/link";
 import Image from "next/image";
-import { navLinks, products } from "@/lib/catalog-data";
+import { navLinks } from "@/lib/catalog-data";
+import type { Product } from "@/lib/catalog-data";
 import { useCart } from "@/components/cart/cart-context";
 import { formatMXN } from "@/lib/format";
 
@@ -18,9 +19,21 @@ export function SiteHeader() {
   const { itemCount, toggleCart } = useCart();
   const [isSearchOpen, setIsSearchOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
+  const [dbProducts, setDbProducts] = useState<Product[]>([]);
+
+  useEffect(() => {
+    fetch("/api/products")
+      .then((res) => res.json())
+      .then((data) => {
+        if (Array.isArray(data)) {
+          setDbProducts(data);
+        }
+      })
+      .catch(() => {});
+  }, []);
 
   const filteredProducts = searchQuery.trim()
-    ? products.filter(
+    ? dbProducts.filter(
         (p) =>
           p.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
           p.category.toLowerCase().includes(searchQuery.toLowerCase()) ||
